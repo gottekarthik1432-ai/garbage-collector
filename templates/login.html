@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Admin Login — SwachhSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="min-h-screen text-white" style="background:linear-gradient(-45deg,#064e3b,#0f172a,#1e293b,#065f46);background-size:400% 400%;animation:gradientShift 15s ease infinite;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1rem;">
+
+  <div style="width:100%;max-width:28rem">
+    <a href="/" style="display:inline-flex;align-items:center;gap:0.5rem;color:#94a3b8;text-decoration:none;margin-bottom:2.5rem;font-size:0.875rem" onmouseover="this.style.color='white'" onmouseout="this.style.color='#94a3b8'">← Back to Home</a>
+
+    <!-- Logo -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;margin-bottom:2.5rem">
+      <div style="width:3rem;height:3rem;background:#10b981;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(16,185,129,0.3)">♻️</div>
+      <div>
+        <div style="font-size:1.25rem;font-weight:800;color:white">SwachhSetu</div>
+        <div style="font-size:0.7rem;color:#34d399;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Admin Portal</div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="glass-card" style="padding:2rem">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="width:4rem;height:4rem;background:rgba(168,85,247,0.2);border-radius:1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;border:1px solid rgba(168,85,247,0.3);font-size:2rem">🛡️</div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:white">Admin Login</h2>
+        <p style="color:#94a3b8;font-size:0.875rem;margin-top:0.5rem">Secure access to the municipal dashboard</p>
+      </div>
+
+      <!-- Error -->
+      <div id="errorAlert" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.75rem;padding:1rem;margin-bottom:1.25rem">
+        <p id="errorMsg" style="color:#fca5a5;font-size:0.875rem"></p>
+      </div>
+
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:1.25rem">
+        <!-- Username -->
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:600;color:#cbd5e1;margin-bottom:0.5rem">Username</label>
+          <div style="position:relative">
+            <span style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:#64748b">👤</span>
+            <input type="text" id="username" placeholder="admin_vce" class="input-field" style="padding-left:2.5rem" autocomplete="username" required/>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label style="display:block;font-size:0.875rem;font-weight:600;color:#cbd5e1;margin-bottom:0.5rem">Password</label>
+          <div style="position:relative">
+            <span style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:#64748b">🔒</span>
+            <input type="password" id="password" placeholder="••••••••" class="input-field" style="padding-left:2.5rem;padding-right:3rem" autocomplete="current-password" required/>
+            <button type="button" onclick="togglePwd()" style="position:absolute;right:0.875rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#64748b;font-size:0.875rem" onmouseover="this.style.color='#cbd5e1'" onmouseout="this.style.color='#64748b'">👁️</button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" id="loginBtn"
+          style="width:100%;background:#10b981;color:white;font-weight:700;padding:1rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;gap:0.75rem;transition:all 0.2s;margin-top:0.5rem"
+          onmouseover="this.style.background='#34d399'" onmouseout="this.style.background='#10b981'">
+          <span id="btnText">🛡️ Sign In to Dashboard</span>
+          <div id="btnSpinner" style="display:none;width:1.25rem;height:1.25rem;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:9999px" class="animate-spin"></div>
+        </button>
+      </form>
+
+      <!-- Hint -->
+      <div style="margin-top:1.5rem;padding:0.875rem;border-radius:0.75rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05)">
+        <p style="font-size:0.75rem;color:#64748b;text-align:center">
+          🔐 Test: <code style="color:#34d399">admin_vce</code> / <code style="color:#34d399">Admin@123</code>
+        </p>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:0.75rem;color:#475569;margin-top:1.5rem">🔒 Protected by JWT — session expires in 8 hours</p>
+  </div>
+
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

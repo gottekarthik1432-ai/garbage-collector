@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Report Issue — SwachhSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="min-h-screen text-white" style="background:linear-gradient(-45deg,#064e3b,#0f172a,#1e293b,#065f46);background-size:400% 400%;animation:gradientShift 15s ease infinite;padding:3rem 1rem;">
+
+  <!-- Success Modal -->
+  <div id="successModal" style="display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px)">
+    <div class="glass-card" style="max-width:28rem;width:100%;margin:1rem;padding:2.5rem;text-align:center;border-color:rgba(16,185,129,0.3)">
+      <div class="float-anim" style="font-size:5rem;margin-bottom:1rem">🚛</div>
+      <div style="width:5rem;height:5rem;background:rgba(16,185,129,0.2);border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;border:2px solid rgba(16,185,129,0.4);font-size:2.5rem">✅</div>
+      <h2 style="font-size:1.5rem;font-weight:800;color:white;margin-bottom:0.5rem">Report Submitted! 🎉</h2>
+      <p style="color:#94a3b8;margin-bottom:1rem;line-height:1.6">Your complaint has been logged and our team has been notified.</p>
+      <div class="glass-card" style="padding:0.75rem;margin-bottom:1.5rem;display:inline-block">
+        <span style="font-size:0.75rem;color:#94a3b8">Report ID: </span>
+        <span id="reportIdDisplay" style="font-family:monospace;font-weight:700;color:#34d399"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <button onclick="closeModal()" style="width:100%;background:#10b981;color:white;font-weight:700;padding:0.875rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:0.9rem;transition:all 0.2s" onmouseover="this.style.background='#34d399'" onmouseout="this.style.background='#10b981'">
+          Submit Another Report
+        </button>
+        <a href="/track" style="display:block;width:100%;background:rgba(255,255,255,0.08);color:white;font-weight:500;padding:0.875rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.1);text-decoration:none;font-size:0.875rem;transition:all 0.2s;box-sizing:border-box" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+          Track Your Complaint
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:42rem;margin:0 auto">
+    <a href="/" style="display:inline-flex;align-items:center;gap:0.5rem;color:#94a3b8;text-decoration:none;margin-bottom:2rem;font-size:0.875rem;transition:color 0.2s" onmouseover="this.style.color='white'" onmouseout="this.style.color='#94a3b8'">← Back to Home</a>
+
+    <!-- Header card -->
+    <div class="glass-card" style="padding:2rem;margin-bottom:1.5rem;border-color:rgba(16,185,129,0.2)">
+      <div style="display:flex;align-items:flex-start;gap:1rem">
+        <div style="width:3.5rem;height:3.5rem;background:rgba(16,185,129,0.2);border-radius:1rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,185,129,0.3);font-size:1.75rem;flex-shrink:0">♻️</div>
+        <div>
+          <h1 style="font-size:1.875rem;font-weight:800;color:white;margin-bottom:0.5rem">Report an Issue</h1>
+          <p style="color:#94a3b8;line-height:1.6">Help keep your city clean. Fill in the details below and our team will be notified immediately.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="reportForm" class="glass-card" style="padding:2rem" enctype="multipart/form-data">
+
+      <!-- Error -->
+      <div id="errorAlert" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem;align-items:flex-start;gap:0.75rem">
+        <span style="font-size:1rem">⚠️</span>
+        <span id="errorMsg" style="color:#fca5a5;font-size:0.875rem"></span>
+      </div>
+
+      <!-- Location -->
+      <div style="margin-bottom:1.5rem">
+        <label style="display:block;font-size:0.875rem;font-weight:600;color:#cbd5e1;margin-bottom:0.5rem">📍 Location *</label>
+        <input type="text" id="location" name="location"
+          placeholder="e.g., MG Road, Near City Mall, Bengaluru"
+          class="input-field" required/>
+        <p style="font-size:0.75rem;color:#64748b;margin-top:0.375rem">Be as specific as possible — landmark, street, area, city</p>
+      </div>
+
+      <!-- Description -->
+      <div style="margin-bottom:1.5rem">
+        <label style="display:block;font-size:0.875rem;font-weight:600;color:#cbd5e1;margin-bottom:0.5rem">📝 Issue Description *</label>
+        <textarea id="description" name="description" rows="5"
+          placeholder="Describe the issue — type of waste, severity, how long it has been there..."
+          class="input-field" style="resize:none;line-height:1.6" required></textarea>
+        <div style="display:flex;justify-content:space-between;margin-top:0.375rem">
+          <p style="font-size:0.75rem;color:#64748b">Minimum 10 characters</p>
+          <span id="charCount" style="font-size:0.75rem;color:#64748b">0 chars</span>
+        </div>
+      </div>
+
+      <!-- Image Upload -->
+      <div style="margin-bottom:1.5rem">
+        <label style="display:block;font-size:0.875rem;font-weight:600;color:#cbd5e1;margin-bottom:0.5rem">
+          🖼️ Upload Photo <span style="color:#64748b;font-weight:400">(optional, max 5MB)</span>
+        </label>
+        <div id="dropZone" onclick="document.getElementById('photoInput').click()"
+          style="border:2px dashed rgba(255,255,255,0.1);border-radius:0.75rem;padding:2.5rem;text-align:center;cursor:pointer;transition:all 0.2s"
+          onmouseover="this.style.borderColor='rgba(16,185,129,0.4)';this.style.background='rgba(255,255,255,0.04)'"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.background='transparent'">
+          <div style="font-size:2.5rem;margin-bottom:0.75rem">📤</div>
+          <p style="color:#94a3b8;font-size:0.875rem;font-weight:500">Drag & drop or <span style="color:#34d399">browse</span></p>
+          <p style="color:#475569;font-size:0.75rem;margin-top:0.25rem">PNG, JPG, WebP up to 5MB</p>
+        </div>
+        <div id="imagePreview" style="display:none;margin-top:0.75rem;border-radius:0.75rem;overflow:hidden;border:1px solid rgba(255,255,255,0.1);position:relative">
+          <img id="previewImg" src="" alt="Preview" style="width:100%;height:12rem;object-fit:cover"/>
+          <button type="button" onclick="removeImage()"
+            style="position:absolute;top:0.5rem;right:0.5rem;background:rgba(239,68,68,0.8);color:white;border:none;padding:0.375rem;border-radius:9999px;cursor:pointer;font-size:0.875rem;line-height:1">✕</button>
+        </div>
+        <input type="file" id="photoInput" name="photo" accept="image/*" style="display:none" onchange="handleImageSelect(this)"/>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" id="submitBtn"
+        style="width:100%;background:#10b981;color:white;font-weight:700;padding:1rem;border-radius:0.75rem;border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:0.75rem;transition:all 0.2s"
+        onmouseover="this.style.background='#34d399'" onmouseout="this.style.background='#10b981'">
+        <span id="btnText">📤 Submit Garbage Report</span>
+        <div id="btnSpinner" style="display:none;width:1.25rem;height:1.25rem;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:9999px" class="animate-spin"></div>
+      </button>
+      <p style="text-align:center;font-size:0.75rem;color:#64748b;margin-top:0.75rem">By submitting, you confirm this report is genuine and accurate.</p>
+    </form>
+  </div>
+
+  <script src="/static/js/report.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Report Issue — SwachhSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <style>
+    @keyframes bounceIn {
+      0%   { transform: scale(0.3); opacity: 0; }
+      50%  { transform: scale(1.05); opacity: 1; }
+      70%  { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    @keyframes floatTruck {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-15px); }
+    }
+    @keyframes ringPulse {
+      0%   { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2);   opacity: 0; }
+    }
+    .bounce-in  { animation: bounceIn  0.6s cubic-bezier(0.68,-0.55,0.265,1.55) forwards; }
+    .float-truck{ animation: floatTruck 2s ease-in-out infinite; }
+    .ring-pulse { animation: ringPulse 1.5s ease-out infinite; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 1.25rem; height: 1.25rem;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 9999px;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white"
+  style="background:linear-gradient(-45deg,#064e3b,#0f172a,#1e293b,#065f46);
+         background-size:400% 400%;
+         animation:gradientShift 15s ease infinite;
+         padding:3rem 1rem;">
+
+  <!-- ═══════════════════════════════════════════════════════
+       SUCCESS MODAL
+  ════════════════════════════════════════════════════════ -->
+  <div id="successModal"
+    style="display:none;
+           position:fixed;inset:0;z-index:9999;
+           align-items:center;justify-content:center;
+           background:rgba(0,0,0,0.75);
+           backdrop-filter:blur(8px);
+           padding:1rem;">
+
+    <div class="glass-card"
+      style="max-width:26rem;width:100%;
+             padding:2.5rem;text-align:center;
+             border:1px solid rgba(16,185,129,0.4);
+             border-radius:1.5rem;
+             position:relative;overflow:hidden;">
+
+      <!-- Background glow rings -->
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+        <div class="ring-pulse" style="width:12rem;height:12rem;border-radius:9999px;border:1px solid rgba(16,185,129,0.15);position:absolute"></div>
+        <div class="ring-pulse" style="width:16rem;height:16rem;border-radius:9999px;border:1px solid rgba(16,185,129,0.08);position:absolute;animation-delay:0.4s"></div>
+      </div>
+
+      <!-- Animated Truck -->
+      <div class="float-truck" style="font-size:5rem;margin-bottom:0.5rem;position:relative">
+        🚛
+      </div>
+
+      <!-- Green checkmark circle -->
+      <div class="bounce-in"
+        style="width:5rem;height:5rem;
+               background:rgba(16,185,129,0.2);
+               border-radius:9999px;
+               display:flex;align-items:center;justify-content:center;
+               margin:0.5rem auto 1.5rem;
+               border:2px solid rgba(16,185,129,0.5);
+               font-size:2.25rem;
+               box-shadow:0 0 30px rgba(16,185,129,0.3);">
+        ✅
+      </div>
+
+      <!-- Title -->
+      <h2 style="font-size:1.75rem;font-weight:800;color:white;margin-bottom:0.5rem">
+        Report Submitted! 🎉
+      </h2>
+      <p style="color:#94a3b8;line-height:1.7;margin-bottom:1.5rem;font-size:0.9rem">
+        Your complaint has been logged successfully.<br/>
+        Our municipal team has been notified.
+      </p>
+
+      <!-- Report ID Box -->
+      <div style="background:rgba(16,185,129,0.1);
+                  border:1px solid rgba(16,185,129,0.3);
+                  border-radius:0.875rem;
+                  padding:1rem 1.25rem;
+                  margin-bottom:1.75rem;">
+        <p style="font-size:0.7rem;color:#94a3b8;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:600">
+          Your Report ID (save this!)
+        </p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem">
+          <p id="reportIdDisplay"
+            style="font-family:monospace;font-weight:800;
+                   color:#34d399;font-size:1.1rem;
+                   letter-spacing:0.05em;word-break:break-all;">
+          </p>
+          <button onclick="copyReportId()"
+            id="copyBtn"
+            title="Copy Report ID"
+            style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3);
+                   color:#34d399;border-radius:0.5rem;padding:0.3rem 0.6rem;
+                   cursor:pointer;font-size:0.75rem;transition:all 0.2s;white-space:nowrap"
+            onmouseover="this.style.background='rgba(16,185,129,0.35)'"
+            onmouseout="this.style.background='rgba(16,185,129,0.2)'">
+            📋 Copy
+          </button>
+        </div>
+        <p style="font-size:0.7rem;color:#64748b;margin-top:0.5rem">
+          Use this ID to track your complaint status
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <button onclick="closeModal()"
+          style="width:100%;background:#10b981;color:white;font-weight:700;
+                 padding:0.875rem;border-radius:0.875rem;border:none;cursor:pointer;
+                 font-size:0.9rem;transition:all 0.2s;
+                 box-shadow:0 4px 15px rgba(16,185,129,0.3)"
+          onmouseover="this.style.background='#34d399';this.style.transform='translateY(-1px)'"
+          onmouseout="this.style.background='#10b981';this.style.transform='translateY(0)'">
+          ✍️ Submit Another Report
+        </button>
+        <a href="/track"
+          style="display:block;width:100%;
+                 background:rgba(255,255,255,0.08);color:white;font-weight:600;
+                 padding:0.875rem;border-radius:0.875rem;
+                 border:1px solid rgba(255,255,255,0.12);
+                 text-decoration:none;font-size:0.875rem;
+                 transition:all 0.2s;box-sizing:border-box;"
+          onmouseover="this.style.background='rgba(255,255,255,0.15)'"
+          onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+          🔍 Track Your Complaint
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- END SUCCESS MODAL -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════════════ -->
+  <div style="max-width:42rem;margin:0 auto">
+
+    <!-- Back link -->
+    <a href="/"
+      style="display:inline-flex;align-items:center;gap:0.5rem;
+             color:#94a3b8;text-decoration:none;
+             margin-bottom:2rem;font-size:0.875rem;transition:color 0.2s"
+      onmouseover="this.style.color='white'"
+      onmouseout="this.style.color='#94a3b8'">
+      ← Back to Home
+    </a>
+
+    <!-- Header card -->
+    <div class="glass-card"
+      style="padding:2rem;margin-bottom:1.5rem;border-color:rgba(16,185,129,0.2)">
+      <div style="display:flex;align-items:flex-start;gap:1rem">
+        <div style="width:3.5rem;height:3.5rem;
+                    background:rgba(16,185,129,0.2);border-radius:1rem;
+                    display:flex;align-items:center;justify-content:center;
+                    border:1px solid rgba(16,185,129,0.3);
+                    font-size:1.75rem;flex-shrink:0">♻️</div>
+        <div>
+          <h1 style="font-size:1.875rem;font-weight:800;color:white;margin-bottom:0.5rem">
+            Report an Issue
+          </h1>
+          <p style="color:#94a3b8;line-height:1.6">
+            Help keep your city clean. Fill in the details below and our team
+            will be notified immediately.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <form id="reportForm" class="glass-card"
+      style="padding:2rem" enctype="multipart/form-data">
+
+      <!-- Error Alert -->
+      <div id="errorAlert"
+        style="display:none;
+               background:rgba(239,68,68,0.1);
+               border:1px solid rgba(239,68,68,0.25);
+               border-radius:0.75rem;padding:1rem;
+               margin-bottom:1.5rem;
+               align-items:flex-start;gap:0.75rem">
+        <span style="font-size:1rem;flex-shrink:0">⚠️</span>
+        <span id="errorMsg" style="color:#fca5a5;font-size:0.875rem"></span>
+      </div>
+
+      <!-- Location -->
+      <div style="margin-bottom:1.5rem">
+        <label style="display:block;font-size:0.875rem;font-weight:600;
+                      color:#cbd5e1;margin-bottom:0.5rem">
+          📍 Location *
+        </label>
+        <input type="text" id="location" name="location"
+          placeholder="e.g., MG Road, Near City Mall, Bengaluru"
+          class="input-field" required/>
+        <p style="font-size:0.75rem;color:#64748b;margin-top:0.375rem">
+          Be as specific as possible — landmark, street, area, city
+        </p>
+      </div>
+
+      <!-- Description -->
+      <div style="margin-bottom:1.5rem">
+        <label style="display:block;font-size:0.875rem;font-weight:600;
+                      color:#cbd5e1;margin-bottom:0.5rem">
+          📝 Issue Description *
+        </label>
+        <textarea id="description" name="description" rows="5"
+          placeholder="Describe the issue — type of waste, severity, how long it has been there..."
+          class="input-field"
+          style="resize:none;line-height:1.6" required></textarea>
+        <div style="display:flex;justify-content:space-between;margin-top:0.375rem">
+          <p style="font-size:0.75rem;color:#64748b">Minimum 10 characters</p>
+          <span id="charCount" style="font-size:0.75rem;color:#64748b">0 chars</span>
+        </div>
+      </div>
+
+      <!-- Image Upload -->
+      <div style="margin-bottom:1.75rem">
+        <label style="display:block;font-size:0.875rem;font-weight:600;
+                      color:#cbd5e1;margin-bottom:0.5rem">
+          🖼️ Upload Photo
+          <span style="color:#64748b;font-weight:400">(optional, max 5MB)</span>
+        </label>
+
+        <!-- Drop Zone -->
+        <div id="dropZone"
+          onclick="document.getElementById('photoInput').click()"
+          style="border:2px dashed rgba(255,255,255,0.12);
+                 border-radius:0.875rem;padding:2.5rem;
+                 text-align:center;cursor:pointer;transition:all 0.2s"
+          onmouseover="this.style.borderColor='rgba(16,185,129,0.4)';
+                       this.style.background='rgba(255,255,255,0.04)'"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';
+                      this.style.background='transparent'">
+          <div style="font-size:2.5rem;margin-bottom:0.75rem">📤</div>
+          <p style="color:#94a3b8;font-size:0.875rem;font-weight:500">
+            Drag & drop or <span style="color:#34d399">browse files</span>
+          </p>
+          <p style="color:#475569;font-size:0.75rem;margin-top:0.25rem">
+            PNG, JPG, WebP up to 5MB
+          </p>
+        </div>
+
+        <!-- Image Preview -->
+        <div id="imagePreview"
+          style="display:none;margin-top:0.75rem;
+                 border-radius:0.875rem;overflow:hidden;
+                 border:1px solid rgba(255,255,255,0.1);
+                 position:relative">
+          <img id="previewImg" src="" alt="Preview"
+            style="width:100%;height:12rem;object-fit:cover"/>
+          <button type="button" onclick="removeImage()"
+            style="position:absolute;top:0.5rem;right:0.5rem;
+                   background:rgba(239,68,68,0.85);
+                   color:white;border:none;
+                   padding:0.4rem 0.6rem;border-radius:9999px;
+                   cursor:pointer;font-size:0.8rem;line-height:1;
+                   transition:background 0.2s"
+            onmouseover="this.style.background='rgba(239,68,68,1)'"
+            onmouseout="this.style.background='rgba(239,68,68,0.85)'">✕ Remove</button>
+        </div>
+
+        <input type="file" id="photoInput" name="photo"
+          accept="image/*" style="display:none"
+          onchange="handleImageSelect(this)"/>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submitBtn"
+        style="width:100%;background:#10b981;color:white;
+               font-weight:700;padding:1rem 1.5rem;
+               border-radius:0.875rem;border:none;cursor:pointer;
+               font-size:1rem;
+               display:flex;align-items:center;justify-content:center;gap:0.75rem;
+               transition:all 0.2s;
+               box-shadow:0 4px 20px rgba(16,185,129,0.25)"
+        onmouseover="this.style.background='#34d399';this.style.transform='translateY(-1px)';this.style.boxShadow='0 8px 25px rgba(16,185,129,0.4)'"
+        onmouseout="this.style.background='#10b981';this.style.transform='translateY(0)';this.style.boxShadow='0 4px 20px rgba(16,185,129,0.25)'">
+        <span id="btnText">📤 Submit Garbage Report</span>
+        <div id="btnSpinner" class="spinner"></div>
+      </button>
+
+      <p style="text-align:center;font-size:0.75rem;color:#64748b;margin-top:0.875rem">
+        By submitting, you confirm this report is genuine and accurate.
+      </p>
+    </form>
+  </div>
+
+  <script src="/static/js/report.js"></script>
+</body>
+</html>

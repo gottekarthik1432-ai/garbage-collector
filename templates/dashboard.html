@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Admin Dashboard — SwachhSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="min-h-screen text-white" style="background:linear-gradient(-45deg,#064e3b,#0f172a,#1e293b,#065f46);background-size:400% 400%;animation:gradientShift 15s ease infinite;">
+
+  <!-- Detail Modal -->
+  <div id="detailModal" style="display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);padding:1rem">
+    <div class="glass-card" style="max-width:32rem;width:100%;padding:2rem;max-height:90vh;overflow-y:auto">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem">
+        <div>
+          <p style="font-size:0.7rem;color:#64748b;margin-bottom:0.25rem">Report ID</p>
+          <p id="modalReportId" style="font-family:monospace;font-weight:700;color:#34d399"></p>
+        </div>
+        <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;color:#94a3b8;font-size:1.25rem;padding:0.25rem" onmouseover="this.style.color='white'" onmouseout="this.style.color='#94a3b8'">✕</button>
+      </div>
+      <div id="modalStatus" style="margin-bottom:1.5rem"></div>
+      <div id="modalDetails" style="display:flex;flex-direction:column;gap:1rem"></div>
+      <div id="modalActions" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1)"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)">
+    <div style="max-width:80rem;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <div style="width:2.25rem;height:2.25rem;background:#10b981;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 15px rgba(16,185,129,0.3)">♻️</div>
+        <div>
+          <div style="font-size:1rem;font-weight:800;color:white;line-height:1">SwachhSetu</div>
+          <div style="font-size:0.65rem;color:#34d399;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Admin Dashboard</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+        <div id="pendingBadge" style="display:none;align-items:center;gap:0.5rem;padding:0.375rem 0.75rem;border-radius:9999px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.2)">
+          <span style="width:0.5rem;height:0.5rem;border-radius:9999px;background:#fbbf24;display:inline-block" class="animate-pulse"></span>
+          <span id="pendingBadgeText" style="color:#fcd34d;font-size:0.75rem;font-weight:600"></span>
+        </div>
+        <span id="lastRefreshText" style="font-size:0.75rem;color:#64748b"></span>
+        <button onclick="loadComplaints(true)" style="background:rgba(255,255,255,0.08);color:white;font-weight:500;padding:0.5rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.1);cursor:pointer;font-size:0.875rem;display:flex;align-items:center;gap:0.5rem;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+          🔄 Refresh
+        </button>
+        <button onclick="logout()" style="background:rgba(255,255,255,0.05);color:#94a3b8;padding:0.5rem 1rem;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.08);cursor:pointer;font-size:0.875rem;display:flex;align-items:center;gap:0.5rem;transition:all 0.2s" onmouseover="this.style.color='#fca5a5';this.style.background='rgba(239,68,68,0.1)'" onmouseout="this.style.color='#94a3b8';this.style.background='rgba(255,255,255,0.05)'">
+          🚪 Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem">
+
+    <!-- Page Title -->
+    <div style="margin-bottom:2rem">
+      <h2 style="font-size:1.875rem;font-weight:800;color:white;margin-bottom:0.5rem">📊 Complaints Dashboard</h2>
+      <p style="color:#94a3b8">Track, manage, and resolve all citizen garbage complaints in real-time.</p>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem;align-items:center;gap:0.75rem">
+      <span id="errorBannerMsg" style="color:#fca5a5;font-size:0.875rem;flex:1"></span>
+      <button onclick="document.getElementById('errorBanner').style.display='none'" style="background:none;border:none;cursor:pointer;color:#fca5a5">✕</button>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem">
+      <div class="glass-card" style="padding:1.5rem;border-color:rgba(255,255,255,0.08)">
+        <div style="width:3rem;height:3rem;background:rgba(100,116,139,0.2);border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem">📊</div>
+        <div id="statTotal" style="font-size:2rem;font-weight:900;color:white;margin-bottom:0.25rem">—</div>
+        <div style="font-size:0.875rem;color:#94a3b8;font-weight:500">Total Reports</div>
+      </div>
+      <div class="glass-card" style="padding:1.5rem;border-color:rgba(245,158,11,0.2)">
+        <div style="width:3rem;height:3rem;background:rgba(245,158,11,0.2);border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem">⏳</div>
+        <div id="statPending" style="font-size:2rem;font-weight:900;color:white;margin-bottom:0.25rem">—</div>
+        <div style="font-size:0.875rem;color:#94a3b8;font-weight:500">Pending Review</div>
+      </div>
+      <div class="glass-card" style="padding:1.5rem;border-color:rgba(59,130,246,0.2)">
+        <div style="width:3rem;height:3rem;background:rgba(59,130,246,0.2);border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem">⚙️</div>
+        <div id="statInProgress" style="font-size:2rem;font-weight:900;color:white;margin-bottom:0.25rem">—</div>
+        <div style="font-size:0.875rem;color:#94a3b8;font-weight:500">In Progress</div>
+      </div>
+      <div class="glass-card" style="padding:1.5rem;border-color:rgba(16,185,129,0.2)">
+        <div style="width:3rem;height:3rem;background:rgba(16,185,129,0.2);border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem">✅</div>
+        <div id="statResolved" style="font-size:2rem;font-weight:900;color:white;margin-bottom:0.25rem">—</div>
+        <div style="font-size:0.875rem;color:#94a3b8;font-weight:500">Resolved</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="glass-card" id="progressSection" style="display:none;padding:1.25rem;margin-bottom:1.5rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+        <span style="font-size:0.875rem;font-weight:600;color:#cbd5e1">Overall Resolution Progress</span>
+        <span id="progressPct" style="font-size:0.875rem;font-weight:700;color:#34d399">0%</span>
+      </div>
+      <div style="height:0.75rem;background:rgba(255,255,255,0.05);border-radius:9999px;overflow:hidden;display:flex">
+        <div id="barResolved" style="height:100%;background:#10b981;transition:width 0.7s"></div>
+        <div id="barInProgress" style="height:100%;background:#3b82f6;transition:width 0.7s"></div>
+        <div id="barPending" style="height:100%;background:#f59e0b;transition:width 0.7s"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1.5rem;margin-top:0.75rem">
+        <div style="display:flex;align-items:center;gap:0.375rem"><div style="width:0.5rem;height:0.5rem;border-radius:9999px;background:#10b981"></div><span style="font-size:0.75rem;color:#94a3b8">Resolved: <strong id="legendResolved" style="color:#e2e8f0">0</strong></span></div>
+        <div style="display:flex;align-items:center;gap:0.375rem"><div style="width:0.5rem;height:0.5rem;border-radius:9999px;background:#3b82f6"></div><span style="font-size:0.75rem;color:#94a3b8">In Progress: <strong id="legendInProgress" style="color:#e2e8f0">0</strong></span></div>
+        <div style="display:flex;align-items:center;gap:0.375rem"><div style="width:0.5rem;height:0.5rem;border-radius:9999px;background:#f59e0b"></div><span style="font-size:0.75rem;color:#94a3b8">Pending: <strong id="legendPending" style="color:#e2e8f0">0</strong></span></div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="glass-card" style="padding:1.25rem;margin-bottom:1.5rem">
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <div style="position:relative;flex:1;min-width:200px">
+          <span style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:#64748b">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by location, description, or report ID..."
+            class="input-field" style="padding-left:2.5rem;font-size:0.875rem" oninput="onSearchChange()"/>
+        </div>
+        <select id="statusFilter" onchange="loadComplaints()" class="input-field" style="font-size:0.875rem;width:auto;min-width:150px;cursor:pointer">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="In-Progress">In-Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- List -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <h3 style="font-size:1.125rem;font-weight:700;color:white">
+          All Complaints <span id="complaintCount" style="font-size:0.875rem;font-weight:400;color:#94a3b8"></span>
+        </h3>
+        <span id="lastRefreshText" style="font-size:0.75rem;color:#64748b"></span>
+      </div>
+      <div id="complaintsList"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem;border-top:1px solid rgba(255,255,255,0.05);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem">
+    <p style="font-size:0.875rem;color:#64748b">© 2024 SwachhSetu Admin Portal — Auto-refreshes every 30 seconds</p>
+    <div style="display:flex;align-items:center;gap:0.5rem">
+      <span style="width:0.5rem;height:0.5rem;border-radius:9999px;background:#10b981;display:inline-block" class="animate-pulse"></span>
+      <span style="font-size:0.75rem;color:#34d399;font-weight:600">Live Dashboard</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

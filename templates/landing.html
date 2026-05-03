@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>SwachhSetu — Bridging the Gap to a Cleaner City</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="min-h-screen text-white"
+  style="background:linear-gradient(-45deg,#064e3b,#0f172a,#1e293b,#065f46);background-size:400% 400%;animation:gradientShift 15s ease infinite;">
+
+  <!-- Header -->
+  <header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);">
+    <div style="max-width:80rem;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <div style="width:2.25rem;height:2.25rem;background:#10b981;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 4px 15px rgba(16,185,129,0.3)">♻️</div>
+        <div>
+          <div style="font-size:1.1rem;font-weight:800;color:white;line-height:1">SwachhSetu</div>
+          <div style="font-size:0.65rem;color:#34d399;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Clean City Initiative</div>
+        </div>
+      </div>
+      <nav style="display:flex;align-items:center;gap:0.5rem">
+        <a href="/report" style="color:#cbd5e1;padding:0.5rem 1rem;border-radius:0.5rem;font-size:0.875rem;text-decoration:none;transition:all 0.2s" onmouseover="this.style.color='white';this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.color='#cbd5e1';this.style.background='transparent'">Report Issue</a>
+        <a href="/track" style="color:#cbd5e1;padding:0.5rem 1rem;border-radius:0.5rem;font-size:0.875rem;text-decoration:none;transition:all 0.2s" onmouseover="this.style.color='white';this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.color='#cbd5e1';this.style.background='transparent'">Track Status</a>
+        <a href="/login" style="background:#10b981;color:white;font-weight:700;padding:0.5rem 1.25rem;border-radius:0.75rem;font-size:0.875rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:all 0.2s" onmouseover="this.style.background='#34d399'" onmouseout="this.style.background='#10b981'">🔒 Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section style="padding-top:9rem;padding-bottom:5rem;padding-left:1.5rem;padding-right:1.5rem;text-align:center">
+    <div style="max-width:56rem;margin:0 auto" class="fade-in">
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:0.5rem 1rem;margin-bottom:2rem;font-size:0.875rem;color:#34d399;font-weight:500">
+        🌿 Citizen-Powered Waste Management
+      </div>
+      <h1 style="font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;color:white;margin-bottom:1.5rem;line-height:1.1">
+        Bridging the Gap to a<br/>
+        <span class="gradient-text">Cleaner City</span>
+      </h1>
+      <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:3rem;max-width:36rem;margin-left:auto;margin-right:auto;line-height:1.8">
+        Report garbage issues instantly, track resolutions in real-time, and help your municipality keep your city pristine.
+      </p>
+
+      <!-- Action Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:48rem;margin:0 auto">
+
+        <!-- Admin -->
+        <a href="/login" class="action-card" style="display:block;padding:1.5rem;border-radius:1rem;border:1px solid rgba(168,85,247,0.2);background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(147,51,234,0.05));text-decoration:none;transition:all 0.3s;text-align:left" onmouseover="this.style.transform='scale(1.05)';this.style.borderColor='rgba(168,85,247,0.4)'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='rgba(168,85,247,0.2)'">
+          <div style="font-size:2rem;margin-bottom:0.75rem">🛡️</div>
+          <div style="font-size:0.7rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:9999px;background:rgba(168,85,247,0.2);color:#c4b5fd;display:inline-block;margin-bottom:0.75rem">Secured</div>
+          <h3 style="color:white;font-weight:700;font-size:1.1rem;margin-bottom:0.5rem">Admin Login</h3>
+          <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5">Municipal dashboard for tracking & resolving complaints</p>
+          <div style="margin-top:1rem;font-size:0.75rem;color:#64748b">Get started →</div>
+        </a>
+
+        <!-- Report Now (Featured) -->
+        <a href="/report" class="action-card" style="display:block;padding:1.5rem;border-radius:1rem;border:1px solid rgba(16,185,129,0.3);background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(5,150,105,0.05));text-decoration:none;transition:all 0.3s;text-align:left;position:relative;box-shadow:0 0 30px rgba(16,185,129,0.1)" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute;top:-0.75rem;left:50%;transform:translateX(-50%);background:#10b981;color:white;font-size:0.7rem;font-weight:800;padding:0.2rem 0.75rem;border-radius:9999px;white-space:nowrap">START HERE</div>
+          <div style="font-size:2rem;margin-bottom:0.75rem;margin-top:0.75rem">📋</div>
+          <div style="font-size:0.7rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:9999px;background:rgba(16,185,129,0.2);color:#6ee7b7;display:inline-block;margin-bottom:0.75rem">Public</div>
+          <h3 style="color:white;font-weight:700;font-size:1.1rem;margin-bottom:0.5rem">Report Now</h3>
+          <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5">Spotted garbage? File a report in under 60 seconds</p>
+          <div style="margin-top:1rem;font-size:0.75rem;color:#64748b">Get started →</div>
+        </a>
+
+        <!-- Track -->
+        <a href="/track" class="action-card" style="display:block;padding:1.5rem;border-radius:1rem;border:1px solid rgba(59,130,246,0.2);background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(37,99,235,0.05));text-decoration:none;transition:all 0.3s;text-align:left" onmouseover="this.style.transform='scale(1.05)';this.style.borderColor='rgba(59,130,246,0.4)'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='rgba(59,130,246,0.2)'">
+          <div style="font-size:2rem;margin-bottom:0.75rem">🔍</div>
+          <div style="font-size:0.7rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:9999px;background:rgba(59,130,246,0.2);color:#93c5fd;display:inline-block;margin-bottom:0.75rem">Live Status</div>
+          <h3 style="color:white;font-weight:700;font-size:1.1rem;margin-bottom:0.5rem">Track Complaint</h3>
+          <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5">Check live status updates on your filed complaints</p>
+          <div style="margin-top:1rem;font-size:0.75rem;color:#64748b">Get started →</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="padding:3rem 1.5rem">
+    <div style="max-width:64rem;margin:0 auto">
+      <div class="glass-card" style="padding:2rem">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;text-align:center">
+          <div><div class="gradient-text" style="font-size:2rem;font-weight:900">12+</div><div style="font-size:0.875rem;color:#94a3b8;margin-top:0.25rem">Cities Covered</div></div>
+          <div><div class="gradient-text" style="font-size:2rem;font-weight:900">2.4K+</div><div style="font-size:0.875rem;color:#94a3b8;margin-top:0.25rem">Issues Resolved</div></div>
+          <div><div class="gradient-text" style="font-size:2rem;font-weight:900">8.1K+</div><div style="font-size:0.875rem;color:#94a3b8;margin-top:0.25rem">Active Citizens</div></div>
+          <div><div class="gradient-text" style="font-size:2rem;font-weight:900">48hrs</div><div style="font-size:0.875rem;color:#94a3b8;margin-top:0.25rem">Avg. Resolution</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section style="padding:5rem 1.5rem">
+    <div style="max-width:64rem;margin:0 auto">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <h2 style="font-size:2.5rem;font-weight:800;color:white;margin-bottom:1rem">How It Works</h2>
+        <p style="color:#94a3b8;font-size:1.125rem">Simple 3-step process to cleaner neighborhoods</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
+        <div class="glass-card" style="padding:2rem;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">📍</div>
+          <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:0.75rem">Spot & Report</h3>
+          <p style="color:#94a3b8">Take a photo and describe the garbage issue at your location.</p>
+        </div>
+        <div class="glass-card" style="padding:2rem;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">⚙️</div>
+          <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:0.75rem">Admin Reviews</h3>
+          <p style="color:#94a3b8">Our municipal team reviews and assigns cleanup crew.</p>
+        </div>
+        <div class="glass-card" style="padding:2rem;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+          <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:0.75rem">Issue Resolved</h3>
+          <p style="color:#94a3b8">Area cleaned and complaint status updated to Resolved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:5rem 1.5rem">
+    <div style="max-width:48rem;margin:0 auto;text-align:center">
+      <div class="glass-card" style="padding:3rem;border-color:rgba(16,185,129,0.2)">
+        <div style="font-size:4rem;margin-bottom:1.5rem">🏙️</div>
+        <h2 style="font-size:2rem;font-weight:800;color:white;margin-bottom:1rem">Be the Change. Report Today.</h2>
+        <p style="color:#94a3b8;font-size:1.125rem;margin-bottom:2rem">Every report makes your city cleaner. It takes less than 60 seconds.</p>
+        <a href="/report" style="display:inline-flex;align-items:center;gap:0.5rem;background:#10b981;color:white;font-weight:700;padding:1rem 2rem;border-radius:0.75rem;font-size:1rem;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='#34d399';this.style.boxShadow='0 10px 30px rgba(16,185,129,0.3)'" onmouseout="this.style.background='#10b981';this.style.boxShadow='none'">
+          Report a Garbage Issue →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding:2.5rem 1.5rem;border-top:1px solid rgba(255,255,255,0.05)">
+    <div style="max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem">
+      <span style="color:#94a3b8;font-size:0.875rem">© 2024 <strong style="color:white">SwachhSetu</strong> — All rights reserved</span>
+      <span style="color:#64748b;font-size:0.875rem">Built for cleaner, greener cities 🌿</span>
+    </div>
+  </footer>
+</body>
+</html>
